@@ -9,13 +9,13 @@
      autoplays; your friend has to tap play.
    ===================================================================== */
 const CONFIG = {
-  friendName: "Aisyah",
+  friendName: "Mia",
   year: "2026",
 
   /* PAGE 1: title */
   titleTop: "You",
   titleBottom: "Did It!",
-  subtitle: "a little gift for your big day, Aisyah",
+  subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
   coverPhoto: "",                       // photo inside the frame
 
@@ -30,13 +30,13 @@ const CONFIG = {
 
   /* PAGE 3: letter */
   letter: {
-    title: "Dear Aisyah,",
+    title: "Dear Mia,",
     paragraphs: [
       "I still remember the first day we met, both of us pretending we knew where we were going.",
-      "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you.",
+      "Now look at you, cap, gown and every late night finally paid off. I am so proud of you.",
       "Whatever comes next, I will be cheering the loudest from the front row."
     ],
-    signOff: "With all my love, Your name",
+    signOff: "Sincerely, Iman",
     photo: "",
     sticker: "so proud of you"
   },
