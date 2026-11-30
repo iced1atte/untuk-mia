@@ -24,7 +24,7 @@ const CONFIG = {
     src: "song.m4a",                    // your song file
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "",                          // album art or a photo
+    cover: "photos/cover-photo.jpg",                          // album art or a photo
     dedication: "Choosing this song because we both LOVE Lany" },
 
   /* PAGE 3: letter */
@@ -36,7 +36,7 @@ const CONFIG = {
       "Whatever comes next, I hope God eases your path and filled it with barakah along the way."
     ],
     signOff: "Sincerely, Iman",
-    photo: "photos/cover-photo.jpg",
+    photo: "",
     sticker: "so proud of you"
   },
 
