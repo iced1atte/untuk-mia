@@ -5,51 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Congratulations, Graduate!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- little reusable drawings (stars, flowers, cap) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z"/></symbol>
- <symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="5" r="4"/><circle cx="19" cy="10" r="4"/><circle cx="16" cy="19" r="4"/><circle cx="8" cy="19" r="4"/><circle cx="5" cy="10" r="4"/><circle cx="12" cy="12" r="3.4" fill="#f4efe1"/></symbol>
+ <symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="5" r="4"/><circle cx="19" cy="10" r="4"/><circle cx="16" cy="19" r="4"/><circle cx="8" cy="19" r="4"/><circle cx="5" cy="10" r="4"/><circle cx="12" cy="12" r="3.4" fill="#f3ead8"/></symbol>
  <symbol id="cap" viewBox="0 0 64 48"><path d="M32 4L2 18l30 14 30-14z"/><path d="M14 26v10c0 5 8 9 18 9s18-4 18-9V26l-18 8z"/><rect x="57" y="19" width="3" height="18"/><circle cx="58.5" cy="39" r="3.5"/></symbol>
 </defs></svg>
 
-<!-- 1. LANDING -->
-<section id="landing">
-  <div id="floaters"></div>
-  <div class="card">
-    <span class="tape"></span>
-    <svg class="ic capbig"><use href="#cap"/></svg>
-    <h1 id="title" class="cut"></h1>
-    <p class="hand" id="landingSub"></p>
-    <button class="btn" id="openBtn" type="button">open your surprise</button>
-  </div>
+<!-- PAGE 1: title -->
+<section class="screen on" id="s0">
+ <div class="land">
+  <div class="frame"><div class="in" id="coverBox"></div></div>
+  <h1 class="scr t1" id="t1"></h1><h1 class="scr t2" id="t2"></h1>
+  <svg class="ic cap"><use href="#cap"/></svg>
+  <svg class="ic fl a"><use href="#flower"/></svg><svg class="ic fl b"><use href="#flower"/></svg>
+  <svg class="ic st" style="top:6%;right:8%"><use href="#star"/></svg><svg class="ic st" style="top:30%;right:0;animation-delay:.7s"><use href="#star"/></svg><svg class="ic st" style="bottom:30%;left:4%;animation-delay:1.3s"><use href="#star"/></svg>
+  <p class="sub" id="sub"></p>
+  <button class="tag go" id="start" type="button"></button>
+ </div>
 </section>
 
-<div id="app" hidden>
-  <nav aria-label="Sections">
-    <a href="#letter">letter</a><a href="#memories">memories</a><a href="#notes">little things</a><a href="#surprise">surprise</a>
-  </nav>
-  <main>
-    <section id="letter"><h2 class="sec">a letter for you</h2><article class="paper" id="letterBox"></article></section>
-    <section id="memories"><h2 class="sec">our memories</h2><div class="gallery" id="gallery"></div></section>
-    <section id="notes"><h2 class="sec">little things i want to tell you</h2><p class="hand center">tap an envelope to open it</p><div class="notes" id="noteGrid"></div></section>
-    <section id="surprise"><h2 class="sec">one last thing…</h2><div class="center"><button class="btn" id="surpriseBtn" type="button"></button></div><div id="wish" class="paper wish" hidden></div></section>
-  </main>
-  <footer class="hand center" id="foot"></footer>
-</div>
+<!-- PAGE 2: song + dedication -->
+<section class="screen" id="s1"><div class="pg song">
+ <div class="ded"><h2 class="scr">A song for you</h2><p id="dedic"></p></div>
+ <div class="deck"><div class="disc"></div>
+  <div class="phone">
+   <div class="cov in" id="songCov"></div>
+   <b id="song"></b><small id="artist"></small><small id="nosong" hidden>add your song in script.js</small>
+   <input id="bar" type="range" min="0" max="100" value="0" step="any" aria-label="Seek">
+   <div class="tm"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+   <div class="ctrl"><button id="rw" type="button" aria-label="Back 10 seconds">-10s</button><button id="pp" type="button" aria-label="Play or pause">▶</button><button id="fw" type="button" aria-label="Forward 10 seconds">+10s</button></div>
+  </div>
+ </div>
+</div></section>
 
+<!-- PAGE 3: letter -->
+<section class="screen" id="s2"><div class="pg lt">
+ <article class="nb" id="nb"></article>
+ <div class="side"><div class="slant" id="letPh"></div><span class="sticker scr" id="stk"></span></div>
+</div></section>
+
+<!-- PAGE 4: memories -->
+<section class="screen" id="s3"><div class="pg">
+ <div class="plate"><span id="memT"></span><small>made with love</small></div>
+ <div class="line" id="gal"></div>
+</div><div class="disc mini"></div></section>
+
+<!-- PAGE 5: final wish -->
+<section class="screen" id="s4"><div class="hills"><i></i><i></i></div><div class="pg fin">
+ <div class="pframe"><div class="seal"><svg class="ic"><use href="#cap"/></svg></div><div class="in" id="finBox"></div><span class="scr big1" id="big"></span><b class="big2" id="word"></b></div>
+ <button class="tag" id="reveal" type="button"></button>
+ <div class="wish" id="wish" hidden></div>
+</div></section>
+
+<nav id="ctl" hidden><button class="tag" id="back" type="button">back</button><span id="dots"></span><button class="tag" id="next" type="button">next</button></nav>
 <div id="confetti" aria-hidden="true"></div>
-
-<!-- MUSIC PLAYER (starts only when tapped) -->
-<div id="player">
-  <button id="play" type="button" aria-label="Play or pause"><span id="ico">▶</span></button>
-  <div class="reels" aria-hidden="true"><i></i><i></i></div>
-  <div class="meta"><b id="song"></b><small id="artist"></small></div>
-  <audio id="audio" preload="none"></audio>
-</div>
+<dialog id="lb" aria-label="Photo"><div id="lbBox"></div></dialog>
+<audio id="audio" preload="none"></audio>
 <script src="script.js"></script>
 </body>
 </html>

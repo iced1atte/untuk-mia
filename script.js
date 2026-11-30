@@ -1,126 +1,141 @@
 /* =====================================================================
    EDIT THIS PART ONLY. Everything on the site comes from CONFIG.
-   - Keep the quote marks "like this" and the commas between items.
+   - Keep the "quote marks" and the commas between items.
    - Don't type the characters < or > inside your text.
-   - PHOTOS: put your pictures in the "photos" folder, then write the path,
-     e.g. src:"photos/us1.jpg". Leave src:"" to show a placeholder.
-     type can be "polaroid" or "film".
-   - MUSIC: put an .mp3 in the folder (src:"song.mp3") or paste a direct
-     link to an audio file. (YouTube/Spotify links won't play here.)
+   - PHOTOS: put pictures in the "photos" folder and write the path,
+     e.g. "photos/us1.jpg". Leave "" to show a placeholder.
+   - MUSIC: song.src can be an .mp3 in this folder ("song.mp3") or a direct
+     link to an audio file. YouTube/Spotify links won't play. It never
+     autoplays; your friend has to tap play.
    ===================================================================== */
 const CONFIG = {
-  friendName: "Aisyah",                 // your friend's name
-  yourName:   "Your name",              // shown at the end of the letter
-  year:       "2026",
-  title:      "YOU DID IT!",            // cut-out letters on the first page
-  subtitle:   "a little gift for your big day",
+  friendName: "Aisyah",
+  year: "2026",
 
-  letterTitle: "Dear Aisyah,",          // LETTER: edit the paragraphs below
-  letter: [
-    "I still remember the first day we met, both of us pretending we knew where we were going.",
-    "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you I could burst.",
-    "Whatever comes next, I'll be cheering the loudest from the front row."
-  ],
-  signOff: "With all my love,",
+  /* PAGE 1: title */
+  titleTop: "You",
+  titleBottom: "Did It!",
+  subtitle: "a little gift for your big day, Aisyah",
+  startButton: "open your surprise",
+  coverPhoto: "",                       // photo inside the frame
 
-  photos: [                             // MEMORIES: edit captions and add photo paths
-    { src: "", caption: "day one",            type: "polaroid" },
-    { src: "", caption: "exam week survivors", type: "film" },
-    { src: "", caption: "that one road trip",  type: "polaroid" },
-    { src: "", caption: "so much coffee",      type: "polaroid" },
-    { src: "", caption: "group project chaos", type: "film" },
-    { src: "", caption: "almost there!",       type: "polaroid" }
-  ],
-
-  notes: [                              // LITTLE THINGS: label = on the envelope, text = inside
-    { label: "open when you doubt yourself", text: "You got through every hard thing so far. You can do the next one too." },
-    { label: "remember when…",              text: "Write your funny memory here." },
-    { label: "what I admire",               text: "Write what you admire about them here." },
-    { label: "our inside joke",             text: "Write your inside joke here." },
-    { label: "what I'll miss",              text: "Write what you'll miss here." },
-    { label: "for your next chapter",       text: "Whatever you choose, I believe in you." }
-  ],
-
-  surprise: {                           // SURPRISE PAGE
-    button:  "open me",
-    heading: "Congratulations, graduate!",
-    text:    "Write your final graduation wish here. Keep it short and from the heart."
+  /* PAGE 2: song + dedication */
+  song: {
+    src: "",                            // "song.mp3"
+    title: "Song title",
+    artist: "Artist name",
+    cover: "",                          // album art or a photo
+    dedication: "I chose this song because it sounds like how I feel about you graduating: proud, a little teary, and ready for what comes next.<br><br>Whenever you hear it, remember how far you have come."
   },
-  footer: "made with love, just for you",
 
-  music: { src: "", title: "Add your song", artist: "see script.js" }   // MUSIC PLAYER
+  /* PAGE 3: letter */
+  letter: {
+    title: "Dear Aisyah,",
+    paragraphs: [
+      "I still remember the first day we met, both of us pretending we knew where we were going.",
+      "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you.",
+      "Whatever comes next, I will be cheering the loudest from the front row."
+    ],
+    signOff: "With all my love, Your name",
+    photo: "",
+    sticker: "so proud of you"
+  },
+
+  /* PAGE 4: memories (add or remove photos freely) */
+  memoriesTitle: "MEMORIES",
+  photos: [
+    { src: "", caption: "day one" },
+    { src: "", caption: "exam week survivors" },
+    { src: "", caption: "that one road trip" },
+    { src: "", caption: "so much coffee" },
+    { src: "", caption: "group project chaos" },
+    { src: "", caption: "almost there" }
+  ],
+
+  /* PAGE 5: final wish */
+  finale: {
+    photo: "",
+    big: "Congrats",
+    word: "GRADUATE",
+    button: "reveal my final wish",
+    heading: "Congratulations!",
+    text: "Write your final graduation wish here. Keep it short and from the heart."
+  }
 };
 
 /* ======================= code below: no need to edit ======================= */
-const $ = s => document.querySelector(s);
-const C = CONFIG;
+const $ = s => document.querySelector(s), C = CONFIG;
+const cap = '<svg class="ic"><use href="#cap"/></svg>';
+const pic = (src, alt) => src ? `<img src="${src}" alt="${alt || ""}" loading="lazy">` : cap;
 
-/* cut-out title: every letter gets its own paper scrap */
-const bg = ["#2f5d46","#7f9bb5","#a9bfa4","#1c2f4f","#cfe3f2","#f4efe1"];
-const fg = ["#f4efe1","#1c2f4f","#1c2f4f","#f4efe1","#2f5d46","#2f5d46"];
-const fonts = ["var(--disp)","var(--type)","Georgia,serif","var(--hand)"];
-$("#title").setAttribute("aria-label", C.title);
-$("#title").innerHTML = [...C.title].map((c,i) => c === " " ? '<i class="sp"></i>' :
-  `<span aria-hidden="true" style="background:${bg[i%6]};color:${fg[i%6]};font-family:${fonts[i%4]};--r:${[-4,3,-2,5,-5,2][i%6]}deg">${c}</span>`).join("");
-$("#landingSub").textContent = `${C.subtitle}, for ${C.friendName}`;
+$("#t1").textContent = C.titleTop;  $("#t2").textContent = C.titleBottom;
+$("#sub").textContent = C.subtitle; $("#start").textContent = C.startButton;
+$("#coverBox").innerHTML = pic(C.coverPhoto, "Cover photo");
 
-/* floating stickers on the first page */
-const sym = ["star","flower","cap","star","flower"], fl = ["#2f5d46","#cfe3f2","#f4efe1","#1c2f4f","#7f9bb5"];
-for (let i = 0; i < 14; i++) {
-  const z = 20 + Math.random() * 26;
-  $("#floaters").insertAdjacentHTML("beforeend", `<svg class="ic" style="left:${Math.random()*92}%;top:${Math.random()*90}%;width:${z}px;height:${z}px;color:${fl[i%5]};--t:${3+Math.random()*3}s"><use href="#${sym[i%5]}"/></svg>`);
+$("#dedic").innerHTML = C.song.dedication;
+$("#song").textContent = C.song.title; $("#artist").textContent = C.song.artist;
+$("#songCov").innerHTML = pic(C.song.cover, "Cover");
+
+$("#nb").innerHTML = `<p class="to">${C.letter.title}</p>${C.letter.paragraphs.map(p => `<p>${p}</p>`).join("")}<p class="sg">${C.letter.signOff}</p>`;
+$("#letPh").innerHTML = `<div class="in">${pic(C.letter.photo, "Photo")}</div>`;
+$("#stk").textContent = C.letter.sticker;
+
+$("#memT").textContent = C.memoriesTitle;
+$("#gal").innerHTML = C.photos.map((p, i) => `<button class="pol" type="button" data-i="${i}" style="--r:${[-4,3,-2,4,-3,2][i%6]}deg;--d:${-i*.7}s"><span class="im in">${pic(p.src, p.caption)}</span><span class="cp">${p.caption}</span></button>`).join("");
+document.querySelectorAll(".pol").forEach(b => b.onclick = () => {
+  const p = C.photos[b.dataset.i];
+  $("#lbBox").innerHTML = `<div class="in">${pic(p.src, p.caption)}</div><p class="scr">${p.caption}</p>`;
+  $("#lb").showModal();
+});
+$("#lb").onclick = () => $("#lb").close();
+
+$("#finBox").innerHTML = pic(C.finale.photo, "Photo");
+$("#big").textContent = C.finale.big; $("#word").textContent = C.finale.word;
+$("#reveal").textContent = C.finale.button;
+
+/* page navigation */
+const S = [...document.querySelectorAll(".screen")];
+let cur = 0;
+$("#dots").innerHTML = S.slice(1).map((_, i) => `<button type="button" data-i="${i+1}" aria-label="Page ${i+1}"></button>`).join("");
+function go(n) {
+  cur = (n + S.length) % S.length;
+  S.forEach((s, i) => { s.classList.toggle("on", i === cur); s.inert = i !== cur; });
+  S[cur].scrollTop = 0;
+  $("#ctl").hidden = cur === 0;
+  $("#next").textContent = cur === S.length - 1 ? "home" : "next";
+  document.querySelectorAll("#dots button").forEach(d => d.classList.toggle("on", +d.dataset.i === cur));
 }
+$("#start").onclick = () => go(1);
+$("#next").onclick = () => go(cur + 1);
+$("#back").onclick = () => go(cur - 1);
+$("#dots").onclick = e => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+document.onkeydown = e => { if (cur > 0 && e.key === "ArrowRight") go(cur + 1); if (cur > 0 && e.key === "ArrowLeft") go(cur - 1); };
+go(0);
 
-/* open the card */
-document.documentElement.classList.add("locked");
-$("#openBtn").onclick = () => {
-  $("#landing").classList.add("gone");
-  $("#app").hidden = false;
-  scrollTo(0, 0);
-  setTimeout(() => { $("#landing").remove(); document.documentElement.classList.remove("locked"); }, 1000);
-};
+/* music player (never autoplays) */
+const a = $("#audio"), fmt = t => isFinite(t) ? Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0") : "0:00";
+if (C.song.src) a.src = C.song.src; else $("#nosong").hidden = false;
+$("#pp").onclick = () => { if (C.song.src) a.paused ? a.play().catch(() => {}) : a.pause(); };
+$("#rw").onclick = () => { a.currentTime = Math.max(0, a.currentTime - 10); };
+$("#fw").onclick = () => { a.currentTime += 10; };
+a.onplay  = () => { document.body.classList.add("playing");    $("#pp").textContent = "❚❚"; };
+a.onpause = () => { document.body.classList.remove("playing"); $("#pp").textContent = "▶"; };
+a.ontimeupdate = () => { $("#bar").max = a.duration || 100; $("#bar").value = a.currentTime; $("#cur").textContent = fmt(a.currentTime); $("#dur").textContent = fmt(a.duration); };
+$("#bar").oninput = e => { a.currentTime = e.target.value; };
 
-/* letter */
-$("#letterBox").innerHTML = `<span class="tape"></span><div class="stamp"><svg class="ic"><use href="#flower"/></svg>${C.year}</div>
-  <p class="to">${C.letterTitle}</p>${C.letter.map(p => `<p>${p}</p>`).join("")}<p class="sig">${C.signOff}<br>${C.yourName}</p>`;
-
-/* gallery */
-$("#gallery").innerHTML = C.photos.map((p,i) => `<figure class="ph ${p.type === "film" ? "film" : ""}" style="--r:${[-5,3,-2,4,-4,2][i%6]}deg">
-  ${p.type === "film" ? "" : '<span class="tape" style="width:70px;margin-left:-35px"></span>'}
-  <div class="img">${p.src ? `<img src="${p.src}" alt="${p.caption}" loading="lazy">` : '<div class="empty"><svg class="ic"><use href="#flower"/></svg>your photo here</div>'}</div>
-  <figcaption>${p.caption}</figcaption></figure>`).join("");
-
-/* envelopes */
-$("#noteGrid").innerHTML = C.notes.map(n => `<button class="note" type="button" aria-expanded="false"><span class="env"><i class="flap"></i><b>${n.label}</b></span><span class="msg">${n.text}</span></button>`).join("");
-document.querySelectorAll(".note").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.classList.toggle("open")));
-
-/* surprise + confetti */
-$("#surpriseBtn").textContent = C.surprise.button;
-$("#foot").textContent = C.footer;
+/* final wish + confetti */
 function confetti() {
-  const col = ["#2f5d46","#7f9bb5","#a9bfa4","#1c2f4f","#cfe3f2"], s = ["star","flower","star"];
+  const col = ["#8a1c35","#c97b84","#c9a35a","#f3ead8","#2a4a8a"], s = ["star","flower","cap","star"];
   let h = "";
-  for (let i = 0; i < 40; i++) h += `<svg class="ic conf" style="--x:${Math.random()*100}%;--s:${14+Math.random()*18}px;--c:${col[i%5]};--d:${3+Math.random()*3}s;--dx:${(Math.random()-.5)*160}px;--rot:${Math.random()*720}deg;animation-delay:${Math.random()*1.2}s"><use href="#${s[i%3]}"/></svg>`;
+  for (let i = 0; i < 44; i++) h += `<svg class="ic conf" style="--x:${Math.random()*100}%;--s:${14+Math.random()*20}px;--c:${col[i%5]};--d:${3+Math.random()*3}s;--dx:${(Math.random()-.5)*160}px;--rot:${Math.random()*720}deg;animation-delay:${Math.random()*1.2}s"><use href="#${s[i%4]}"/></svg>`;
   $("#confetti").innerHTML = h;
   setTimeout(() => $("#confetti").innerHTML = "", 7000);
 }
-$("#surpriseBtn").onclick = () => {
+$("#reveal").onclick = () => {
   const w = $("#wish");
-  w.innerHTML = `<span class="tape"></span><h3>${C.surprise.heading}</h3><p>${C.surprise.text}</p>`;
+  w.innerHTML = `<h3>${C.finale.heading}</h3><p>${C.finale.text}</p>`;
   w.hidden = false;
   w.scrollIntoView({ behavior: "smooth", block: "center" });
   confetti();
-  $("#surpriseBtn").textContent = "once more?";
+  $("#reveal").textContent = "once more?";
 };
-
-/* music: never autoplays */
-const a = $("#audio");
-$("#song").textContent = C.music.title; $("#artist").textContent = C.music.artist;
-if (C.music.src) a.src = C.music.src;
-$("#play").onclick = () => { if (C.music.src) a.paused ? a.play().catch(() => {}) : a.pause(); };
-a.onplay  = () => { $("#player").classList.add("playing");    $("#ico").textContent = "❚❚"; };
-a.onpause = () => { $("#player").classList.remove("playing"); $("#ico").textContent = "▶"; };
-
-/* gentle reveal while scrolling */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll("#app section").forEach(s => { s.classList.add("rv"); io.observe(s); });
