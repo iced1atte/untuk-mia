@@ -9,34 +9,34 @@
      autoplays; your friend has to tap play.
    ===================================================================== */
 const CONFIG = {
-  friendName: "Mia",
+  friendName: "Aisyah",
   year: "2026",
 
   /* PAGE 1: title */
   titleTop: "You",
   titleBottom: "Did It!",
-  subtitle: "a little gift for your big day, Mia",
+  subtitle: "a little gift for your big day, Aisyah",
   startButton: "open your surprise",
   coverPhoto: "",                       // photo inside the frame
 
   /* PAGE 2: song + dedication */
   song: {
-    src: "",                            // "song.mp3"
-    title: "Song title",
-    artist: "Artist name",
+    src: "song.m4a",                    // your song file
+    title: "Prettiest Thing I’ve Ever Seen",
+    artist: "LANY",
     cover: "",                          // album art or a photo
     dedication: "I chose this song because it sounds like how I feel about you graduating: proud, a little teary, and ready for what comes next.<br><br>Whenever you hear it, remember how far you have come."
   },
 
   /* PAGE 3: letter */
   letter: {
-    title: "Dear Mia,",
+    title: "Dear Aisyah,",
     paragraphs: [
       "I still remember the first day we met, both of us pretending we knew where we were going.",
-      "Now look at you, cap, gown and every late night finally paid off. I am so proud of you.",
+      "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you.",
       "Whatever comes next, I will be cheering the loudest from the front row."
     ],
-    signOff: "Sincerely, Iman",
+    signOff: "With all my love, Your name",
     photo: "",
     sticker: "so proud of you"
   },
