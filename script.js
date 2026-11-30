@@ -36,7 +36,7 @@ const CONFIG = {
       "Whatever comes next, I hope God eases your path and filled it with barakah along the way."
     ],
     signOff: "Sincerely, Iman",
-    photo: "",
+    photo: "photos/cover-photo.jpg",
     sticker: "so proud of you"
   },
 
@@ -45,7 +45,7 @@ const CONFIG = {
   photos: [
     { src: "", caption: "day one" },
     { src: "", caption: "exam week survivors" },
-    { src: "", caption: "that one road trip" },
+    { src: "photos/road-trip.jpg", caption: "to more random road trip! ps: buat passport pls" },
     { src: "", caption: "so much coffee" },
     { src: "", caption: "group project chaos" },
     { src: "", caption: "almost there" }
