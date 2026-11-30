@@ -9,13 +9,13 @@
      autoplays; your friend has to tap play.
    ===================================================================== */
 const CONFIG = {
-  friendName: "Aisyah",
+  friendName: "Mia",
   year: "2026",
 
   /* PAGE 1: title */
   titleTop: "You",
   titleBottom: "Did It!",
-  subtitle: "a little gift for your big day, Aisyah",
+  subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
   coverPhoto: "",                       // photo inside the frame
 
@@ -25,18 +25,17 @@ const CONFIG = {
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
     cover: "",                          // album art or a photo
-    dedication: "I chose this song because it sounds like how I feel about you graduating: proud, a little teary, and ready for what comes next.<br><br>Whenever you hear it, remember how far you have come."
-  },
+    dedication: "Choosing this song because we both LOVE Lany" },
 
   /* PAGE 3: letter */
   letter: {
-    title: "Dear Aisyah,",
+    title: "Dear Mia,",
     paragraphs: [
-      "I still remember the first day we met, both of us pretending we knew where we were going.",
+      "I honestly don't know where to begin, because seeing you reach this milestone makes me feel so many things at once. I'm so proud of you, and I hope you know just how much you deserve this moment.",
       "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you.",
-      "Whatever comes next, I will be cheering the loudest from the front row."
+      "Whatever comes next, I hope God eases your path and filled it with barakah along the way."
     ],
-    signOff: "With all my love, Your name",
+    signOff: "Sincerely, Iman",
     photo: "",
     sticker: "so proud of you"
   },
