@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congratulations, Graduate!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- little reusable drawings (stars, flowers, cap) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z"/></symbol>
+ <symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="5" r="4"/><circle cx="19" cy="10" r="4"/><circle cx="16" cy="19" r="4"/><circle cx="8" cy="19" r="4"/><circle cx="5" cy="10" r="4"/><circle cx="12" cy="12" r="3.4" fill="#f4efe1"/></symbol>
+ <symbol id="cap" viewBox="0 0 64 48"><path d="M32 4L2 18l30 14 30-14z"/><path d="M14 26v10c0 5 8 9 18 9s18-4 18-9V26l-18 8z"/><rect x="57" y="19" width="3" height="18"/><circle cx="58.5" cy="39" r="3.5"/></symbol>
+</defs></svg>
+
+<!-- 1. LANDING -->
+<section id="landing">
+  <div id="floaters"></div>
+  <div class="card">
+    <span class="tape"></span>
+    <svg class="ic capbig"><use href="#cap"/></svg>
+    <h1 id="title" class="cut"></h1>
+    <p class="hand" id="landingSub"></p>
+    <button class="btn" id="openBtn" type="button">open your surprise</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <nav aria-label="Sections">
+    <a href="#letter">letter</a><a href="#memories">memories</a><a href="#notes">little things</a><a href="#surprise">surprise</a>
+  </nav>
+  <main>
+    <section id="letter"><h2 class="sec">a letter for you</h2><article class="paper" id="letterBox"></article></section>
+    <section id="memories"><h2 class="sec">our memories</h2><div class="gallery" id="gallery"></div></section>
+    <section id="notes"><h2 class="sec">little things i want to tell you</h2><p class="hand center">tap an envelope to open it</p><div class="notes" id="noteGrid"></div></section>
+    <section id="surprise"><h2 class="sec">one last thing…</h2><div class="center"><button class="btn" id="surpriseBtn" type="button"></button></div><div id="wish" class="paper wish" hidden></div></section>
+  </main>
+  <footer class="hand center" id="foot"></footer>
+</div>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<!-- MUSIC PLAYER (starts only when tapped) -->
+<div id="player">
+  <button id="play" type="button" aria-label="Play or pause"><span id="ico">▶</span></button>
+  <div class="reels" aria-hidden="true"><i></i><i></i></div>
+  <div class="meta"><b id="song"></b><small id="artist"></small></div>
+  <audio id="audio" preload="none"></audio>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
