@@ -29,7 +29,7 @@ const CONFIG = {
     src: "song.m4a",                    // your song file (sits next to index.html)
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "photos/cover-photo.jpg", coverPos: "50% 90%",                          // album art or a photo
+    cover: "photos/cover-photo.jpg", coverPos: "50% 80%",                          // album art or a photo
     dedication: "picked this song because we both LOVE Lanyyyy"
   },
 
