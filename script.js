@@ -29,7 +29,7 @@ const CONFIG = {
     src: "song.m4a",                    // your song file (sits next to index.html)
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "photos/cover-photo.jpg", coverPos: "50% 50%",                          // album art or a photo
+    cover: "photos/cover-photo.jpg", coverPos: "50% 70%",                          // album art or a photo
     dedication: "picked this song because we both LOVE Lanyyyy"
   },
 
@@ -54,7 +54,7 @@ const CONFIG = {
   memoriesTitle: "MEMORIES",
   photos: [
     { src: "photos/day-one.jpg", caption: "no more going to pagoh together" },
-    { src: "photos/road-trip.jpg", pos: "50% 30%", caption: "that one road trip. ps: buat passport pleasee" },
+    { src: "photos/road-trip.jpg", pos: "50% 20%", caption: "that one road trip. ps: buat passport pleasee" },
     { src: "photos/coffee.jpg", pos: "50% 30%", caption: "so much coffee (our daily commitment)" },
     { src: "photos/nasi-ayam-kicap.jpg", pos: "50% 30%", caption: "never ending ayam kicap" },
     { src: "photos/lepak.jpg", caption: "to many more lepak and late night curhat" }
