@@ -17,7 +17,7 @@ const CONFIG = {
   titleBottom: "Did It!",
   subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
-  coverPhoto: "opening-mia.jpg",                       // photo inside the frame
+  coverPhoto: "opening-mia.png",                       // photo inside the frame
 
   /* PAGE 2: song + dedication */
   song: {
