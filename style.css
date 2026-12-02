@@ -24,7 +24,8 @@ p{margin:0}
 /* 1. title (striped card) */
 #s0{padding:18px;background:repeating-linear-gradient(90deg,#7a1630 0 26px,#5a0f20 26px 52px)}
 .land{position:relative;margin:auto;width:min(94vw,760px);height:min(84vh,600px)}
-.frame{position:absolute;left:50%;top:50%;width:80%;height:44%;transform:translate(-50%,-50%) rotate(-1deg);border:7px solid var(--cream);outline:3px solid #170810;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.frame{position:absolute;left:50%;top:50%;width:min(76%,42vh);aspect-ratio:24/25;transform:translate(-50%,-50%) rotate(-1deg);border:7px solid var(--cream);outline:3px solid #170810;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.frame .in{position:absolute;inset:0;height:auto}
 .t1,.t2{position:absolute;color:var(--cream);text-shadow:3px 3px 0 #2a0a12}
 .t1{left:0;top:3%;font-size:clamp(64px,17vw,130px);transform:rotate(-4deg)}
 .t2{right:0;bottom:15%;font-size:clamp(58px,16vw,118px);transform:rotate(-3deg)}
