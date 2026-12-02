@@ -17,14 +17,14 @@ const CONFIG = {
   titleBottom: "Did It!",
   subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
-  coverPhoto: "opening-mia.png",                       // photo inside the frame
+  coverPhoto: "photos/opening-mia.png",                       // photo inside the frame
 
   /* PAGE 2: song + dedication */
   song: {
-    src: "song.m4a",                    // your song file
+    src: "song.m4a",                    // your song file (sits next to index.html)
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "cover-photo.jpg",                          // album art or a photo
+    cover: "photos/cover-photo.jpg",                          // album art or a photo
     dedication: "picked this song because we both LOVE Lanyyyy"
   },
 
@@ -41,7 +41,7 @@ const CONFIG = {
       "Thank you for being you and thank you for being my friend. I'm so, so proud of you. Here's to everything you've accomplished and all the beautiful things that are yet to come."
     ],
     signOff: "Sincerely,<br>Iman",
-    photo: "letter.jpg",
+    photo: "photos/letter.jpg",
     sticker: "so proud of you"
   },
 
@@ -50,15 +50,15 @@ const CONFIG = {
   photos: [
     { src: "", caption: "day one" },
     { src: "", caption: "exam week survivors" },
-    { src: "road-trip.jpg", caption: "that one road trip. ps: buat passport pleasee" },
-    { src: "coffee.jpg", caption: "so much coffee (our daily commitment)" },
-    { src: "nasi-ayam-kicap.jpg", caption: "never ending ayam kicap" },
+    { src: "photos/road-trip.jpg", caption: "that one road trip. ps: buat passport pleasee" },
+    { src: "photos/coffee.jpg", caption: "so much coffee (our daily commitment)" },
+    { src: "photos/nasi-ayam-kicap.jpg", caption: "never ending ayam kicap" },
     { src: "", caption: "almost there" }
   ],
 
   /* PAGE 5: final wish */
   finale: {
-    photo: "graduation.jpg",
+    photo: "photos/graduation.jpg",
     big: "Congrats",
     word: "GRADUATE",
     button: "reveal my final wish",
