@@ -63,7 +63,7 @@ const CONFIG = {
     word: "GRADUATE",
     button: "reveal my final wish",
     heading: "Congratulations!",
-    text: "Write your final graduation wish here. Keep it short and from the heart."
+    text: "YEAYYY HABIS DEGREEEEE."
   }
 };
 
