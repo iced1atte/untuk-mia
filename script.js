@@ -22,14 +22,14 @@ const CONFIG = {
   titleBottom: "Did It!",
   subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
-  coverPhoto: "photos/opening-mia.png", coverPos: "50% 50%",                       // photo inside the frame
+  coverPhoto: "photos/opening-mia.png", coverPos: "50% 30%",                       // photo inside the frame
 
   /* PAGE 2: song + dedication */
   song: {
     src: "song.m4a",                    // your song file (sits next to index.html)
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "photos/cover-photo.jpg", coverPos: "50% 30%",                          // album art or a photo
+    cover: "photos/cover-photo.jpg", coverPos: "50% 50%",                          // album art or a photo
     dedication: "picked this song because we both LOVE Lanyyyy"
   },
 
