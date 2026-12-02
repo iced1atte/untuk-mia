@@ -9,13 +9,13 @@
      autoplays; your friend has to tap play.
    ===================================================================== */
 const CONFIG = {
-  friendName: "Mia",
+  friendName: "Aisyah",
   year: "2026",
 
   /* PAGE 1: title */
   titleTop: "You",
   titleBottom: "Did It!",
-  subtitle: "a little gift for your big day, Mia",
+  subtitle: "a little gift for your big day, Aisyah",
   startButton: "open your surprise",
   coverPhoto: "",                       // photo inside the frame
 
@@ -24,18 +24,23 @@ const CONFIG = {
     src: "song.m4a",                    // your song file
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "photos/cover-photo.jpg",                          // album art or a photo
-    dedication: "Choosing this song because we both LOVE Lany" },
+    cover: "",                          // album art or a photo
+    dedication: "I chose this song because it sounds like how I feel about you graduating: proud, a little teary, and ready for what comes next.<br><br>Whenever you hear it, remember how far you have come."
+  },
 
   /* PAGE 3: letter */
   letter: {
-    title: "Dear Mia,",
+    title: "Dear [Name],",
     paragraphs: [
       "I honestly don't know where to begin, because seeing you reach this milestone makes me feel so many things at once. I'm so proud of you, and I hope you know just how much you deserve this moment.",
-      "Now look at you, cap, gown, and every late night finally paid off. I am so proud of you.",
-      "Whatever comes next, I hope God eases your path and filled it with barakah along the way."
+      "We've made it to a point in life where the things we once talked about, dreamed about, and worked so hard for are slowly becoming reality. And now, here you are, graduating. I hope you take a moment to look back at all the versions of yourself that brought you here — the tired you, the overwhelmed you, the days when things didn't go as planned, and the you who kept going anyway. I hope you give yourself credit for every little thing, because I know this journey wasn't always easy.",
+      "I'm so grateful that I got to be part of your journey, even in the smallest ways. Thank you for the laughter, the memories, the conversations, the silly moments, and for simply being someone I get to call my friend. I don't think we always realise how special it is to have people in our lives who make certain chapters so much more meaningful, but I hope you know that you are one of those people to me.",
+      "As you step into another chapter of your life, I hope you never feel pressured to have everything figured out. You don't have to have all the answers, and you don't have to rush into becoming everything you think you're supposed to be. It's okay if life doesn't unfold exactly the way you imagined it. I hope you find opportunities that excite you, people who genuinely appreciate you, places that feel like home, and reasons to smile even on the ordinary days.",
+      "More than anything, I hope life is gentle with you. I hope all the goodness you have given to the people around you finds its way back to you in ways you never expected. I hope you never lose the parts of yourself that make you who you are, and I hope you continue to grow into someone you are proud of, not just someone the world expects you to become.",
+      "Congratulations on your graduation. This is not just the end of a chapter, but the beginning of so many beautiful possibilities. Wherever life takes you from here, I hope you always remember that you have come so far, and that you deserve to be proud of yourself.",
+      "Thank you for being you, and thank you for being my friend. I'm so, so proud of you. Here's to everything you've accomplished and all the beautiful things that are yet to come."
     ],
-    signOff: "Sincerely, Iman",
+    signOff: "With so much love,<br>[Your Name]",
     photo: "",
     sticker: "so proud of you"
   },
@@ -45,7 +50,7 @@ const CONFIG = {
   photos: [
     { src: "", caption: "day one" },
     { src: "", caption: "exam week survivors" },
-    { src: "photos/road-trip.jpg", caption: "to more random road trip! ps: buat passport pls" },
+    { src: "", caption: "that one road trip" },
     { src: "", caption: "so much coffee" },
     { src: "", caption: "group project chaos" },
     { src: "", caption: "almost there" }
