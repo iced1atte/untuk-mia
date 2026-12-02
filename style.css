@@ -104,7 +104,7 @@ body.playing .disc{animation:spin 5s linear infinite}@keyframes spin{to{transfor
 #dots{display:flex;gap:8px}#dots button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid var(--cream);background:none;cursor:pointer}#dots button.on{background:var(--rose);border-color:var(--rose)}
 dialog{width:min(440px,90vw);padding:12px 12px 14px;border:0;color:var(--ink);background:#fbf7ee;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(8,6,16,.86)}dialog[open]{animation:rise .35s both}
-dialog .in{aspect-ratio:1;height:auto}dialog .scr{margin-top:8px;font-size:32px;color:var(--bur)}
+dialog .in{height:auto;background:none}dialog img{height:auto;max-height:70vh;object-fit:contain}dialog .scr{margin-top:8px;font-size:32px;color:var(--bur)}
 
 @media(max-width:760px){
  .song,.lt{grid-template-columns:1fr}.deck{order:-1;min-height:420px}.side{position:relative;top:0;width:70%;margin:0 auto 14px}

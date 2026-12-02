@@ -4,6 +4,11 @@
    - Don't type the characters < or > inside your text.
    - PHOTOS: put pictures in the "photos" folder and write the path,
      e.g. "photos/us1.jpg". Leave "" to show a placeholder.
+   - PHOTO CROP: every photo is cropped to fit its frame. To move the crop,
+     change pos: "50% 30%" next to the photo (first number = left/right,
+     second = up/down, 0% is the top, 100% is the bottom). Face cut off at
+     the top? Use a smaller second number, like "50% 10%". Cut off at the
+     bottom? Use a bigger one, like "50% 60%". No pos means "50% 30%".
    - MUSIC: song.src can be an .mp3 in this folder ("song.mp3") or a direct
      link to an audio file. YouTube/Spotify links won't play. It never
      autoplays; your friend has to tap play.
@@ -17,14 +22,14 @@ const CONFIG = {
   titleBottom: "Did It!",
   subtitle: "a little gift for your big day, Mia",
   startButton: "open your surprise",
-  coverPhoto: "photos/opening-mia.png",                       // photo inside the frame
+  coverPhoto: "photos/opening-mia.png", coverPos: "50% 30%",                       // photo inside the frame
 
   /* PAGE 2: song + dedication */
   song: {
     src: "song.m4a",                    // your song file (sits next to index.html)
     title: "Prettiest Thing I’ve Ever Seen",
     artist: "LANY",
-    cover: "photos/cover-photo.jpg",                          // album art or a photo
+    cover: "photos/cover-photo.jpg", coverPos: "50% 30%",                          // album art or a photo
     dedication: "picked this song because we both LOVE Lanyyyy"
   },
 
@@ -41,7 +46,7 @@ const CONFIG = {
       "Thank you for being you and thank you for being my friend. I'm so, so proud of you. Here's to everything you've accomplished and all the beautiful things that are yet to come."
     ],
     signOff: "Sincerely,<br>Iman",
-    photo: "photos/letter.jpg",
+    photo: "photos/letter.jpg", pos: "50% 30%",
     sticker: "so proud of you"
   },
 
@@ -50,15 +55,15 @@ const CONFIG = {
   photos: [
     { src: "", caption: "day one" },
     { src: "", caption: "exam week survivors" },
-    { src: "photos/road-trip.jpg", caption: "that one road trip. ps: buat passport pleasee" },
-    { src: "photos/coffee.jpg", caption: "so much coffee (our daily commitment)" },
-    { src: "photos/nasi-ayam-kicap.jpg", caption: "never ending ayam kicap" },
+    { src: "photos/road-trip.jpg", pos: "50% 30%", caption: "that one road trip. ps: buat passport pleasee" },
+    { src: "photos/coffee.jpg", pos: "50% 30%", caption: "so much coffee (our daily commitment)" },
+    { src: "photos/nasi-ayam-kicap.jpg", pos: "50% 30%", caption: "never ending ayam kicap" },
     { src: "", caption: "almost there" }
   ],
 
   /* PAGE 5: final wish */
   finale: {
-    photo: "photos/graduation.jpg",
+    photo: "photos/graduation.jpg", pos: "50% 30%",
     big: "Congrats",
     word: "GRADUATE",
     button: "reveal my final wish",
@@ -70,30 +75,30 @@ const CONFIG = {
 /* ======================= code below: no need to edit ======================= */
 const $ = s => document.querySelector(s), C = CONFIG;
 const cap = '<svg class="ic"><use href="#cap"/></svg>';
-const pic = (src, alt) => src ? `<img src="${src}" alt="${alt || ""}" loading="lazy">` : cap;
+const pic = (src, alt, pos) => src ? `<img src="${src}" alt="${alt || ""}" loading="lazy" style="object-position:${pos || "50% 30%"}">` : cap;
 
 $("#t1").textContent = C.titleTop;  $("#t2").textContent = C.titleBottom;
 $("#sub").textContent = C.subtitle; $("#start").textContent = C.startButton;
-$("#coverBox").innerHTML = pic(C.coverPhoto, "Cover photo");
+$("#coverBox").innerHTML = pic(C.coverPhoto, "Cover photo", C.coverPos);
 
 $("#dedic").innerHTML = C.song.dedication;
 $("#song").textContent = C.song.title; $("#artist").textContent = C.song.artist;
-$("#songCov").innerHTML = pic(C.song.cover, "Cover");
+$("#songCov").innerHTML = pic(C.song.cover, "Cover", C.song.coverPos);
 
 $("#nb").innerHTML = `<p class="to">${C.letter.title}</p>${C.letter.paragraphs.map(p => `<p>${p}</p>`).join("")}<p class="sg">${C.letter.signOff}</p>`;
-$("#letPh").innerHTML = `<div class="in">${pic(C.letter.photo, "Photo")}</div>`;
+$("#letPh").innerHTML = `<div class="in">${pic(C.letter.photo, "Photo", C.letter.pos)}</div>`;
 $("#stk").textContent = C.letter.sticker;
 
 $("#memT").textContent = C.memoriesTitle;
-$("#gal").innerHTML = C.photos.map((p, i) => `<button class="pol" type="button" data-i="${i}" style="--r:${[-4,3,-2,4,-3,2][i%6]}deg;--d:${-i*.7}s"><span class="im in">${pic(p.src, p.caption)}</span><span class="cp">${p.caption}</span></button>`).join("");
+$("#gal").innerHTML = C.photos.map((p, i) => `<button class="pol" type="button" data-i="${i}" style="--r:${[-4,3,-2,4,-3,2][i%6]}deg;--d:${-i*.7}s"><span class="im in">${pic(p.src, p.caption, p.pos)}</span><span class="cp">${p.caption}</span></button>`).join("");
 document.querySelectorAll(".pol").forEach(b => b.onclick = () => {
   const p = C.photos[b.dataset.i];
-  $("#lbBox").innerHTML = `<div class="in">${pic(p.src, p.caption)}</div><p class="scr">${p.caption}</p>`;
+  $("#lbBox").innerHTML = `<div class="in">${pic(p.src, p.caption, p.pos)}</div><p class="scr">${p.caption}</p>`;
   $("#lb").showModal();
 });
 $("#lb").onclick = () => $("#lb").close();
 
-$("#finBox").innerHTML = pic(C.finale.photo, "Photo");
+$("#finBox").innerHTML = pic(C.finale.photo, "Photo", C.finale.pos);
 $("#big").textContent = C.finale.big; $("#word").textContent = C.finale.word;
 $("#reveal").textContent = C.finale.button;
 
