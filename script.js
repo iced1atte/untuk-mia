@@ -53,12 +53,11 @@ const CONFIG = {
   /* PAGE 4: memories (add or remove photos freely) */
   memoriesTitle: "MEMORIES",
   photos: [
-    { src: "", caption: "day one" },
-    { src: "", caption: "exam week survivors" },
+    { src: "photos/day-one.jpg", caption: "no more going to pagoh together" },
     { src: "photos/road-trip.jpg", pos: "50% 30%", caption: "that one road trip. ps: buat passport pleasee" },
     { src: "photos/coffee.jpg", pos: "50% 30%", caption: "so much coffee (our daily commitment)" },
     { src: "photos/nasi-ayam-kicap.jpg", pos: "50% 30%", caption: "never ending ayam kicap" },
-    { src: "", caption: "almost there" }
+    { src: "photos/lepak.jpg", caption: "to more lepak and cafe hunting" }
   ],
 
   /* PAGE 5: final wish */
