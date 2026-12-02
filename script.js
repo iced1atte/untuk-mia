@@ -41,7 +41,7 @@ const CONFIG = {
       "Thank you for being you and thank you for being my friend. I'm so, so proud of you. Here's to everything you've accomplished and all the beautiful things that are yet to come."
     ],
     signOff: "Sincerely,<br>Iman",
-    photo: "",
+    photo: "letter.jpg",
     sticker: "so proud of you"
   },
 
@@ -50,15 +50,15 @@ const CONFIG = {
   photos: [
     { src: "", caption: "day one" },
     { src: "", caption: "exam week survivors" },
-    { src: "road-trip.jpg", caption: "that one road trip" },
-    { src: "", caption: "so much coffee" },
-    { src: "", caption: "group project chaos" },
+    { src: "road-trip.jpg", caption: "that one road trip. ps: buat passport pleasee" },
+    { src: "coffee.jpg", caption: "so much coffee (our daily commitment)" },
+    { src: "nasi-ayam-kicap.jpg", caption: "never ending ayam kicap" },
     { src: "", caption: "almost there" }
   ],
 
   /* PAGE 5: final wish */
   finale: {
-    photo: "",
+    photo: "graduation.jpg",
     big: "Congrats",
     word: "GRADUATE",
     button: "reveal my final wish",
